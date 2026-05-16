@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // ── Model ──────────────────────────────────────────────────────────────────
+  // Główny model – do złożonych zadań
+  "model": "anthropic/claude-sonnet-4-5",
+  // small_model używany przez opencode do prostszych operacji wewnętrznych
+  // (np. klasyfikacja zadań, krótkie uzupełnienia) – tańszy o ~20×
+  "small_model": "anthropic/claude-haiku-4-5",
+
+  // ── Sharing / telemetria ───────────────────────────────────────────────────
+  "share": "disabled",     // nie wysyłaj sesji do opencode.ai
+  "autoupdate": "disabled",  // informuj o nowych wersjach, ale nie aktualizuj automatycznie
+
+  // ── Snapshoty (undo/redo zmian plików) ─────────────────────────────────────
+  // Zostaw true – daje Ci /undo i /redo w sesji.
+  // Ustaw false tylko jeśli repo jest bardzo duże i start jest wolny.
+  "snapshot": true,
+
+  // ── Instrukcje (dodatkowe pliki z regułami) ────────────────────────────────
+  // instructions.md jest już kopiowany przez entrypoint do właściwego miejsca.
+  // Możesz dorzucić np. plik ze standardami projektu:
+  // "instructions": ["docs/coding-standards.md"],
+
+  // ── Uprawnienia – co agent może robić bez pytania ──────────────────────────
+  "permission": {
+    "edit":     "allow",   // edycja plików – bez pytania
+    "webfetch": "ask",     // pobieranie URLi – pyta
+    "bash": {
+      // Bezpieczne operacje – bez pytania
+      "git status":         "allow",
+      "git diff *":         "allow",
+      "git log *":          "allow",
+      "git add *":          "allow",
+      "git commit *":       "allow",
+      "npm run *":          "allow",
+      "npm test*":          "allow",
+      "npx *":              "allow",
+      // Operacje destrukcyjne – pyta
+      "git push *":         "ask",
+      "git reset *":        "ask",
+      "rm *":               "ask",
+      "sudo *":             "ask",
+      // Reszta – pyta
+      "*":                  "ask"
+    }
+  },
+
+  // ── Pluginy do śledzenia tokenów / kosztów ─────────────────────────────────
+  // Odkomentuj jeden (lub oba – ale to redundancja):
+  //
+  // tokenscope: szczegółowy breakdown tokenów na kategorię (/tokenscope w sesji)
+  // "plugin": ["@ramtinj95/opencode-tokenscope@latest"],
+  //
+  // token-monitor: budżety, alerty, historia, wykresy ASCII (/token_stats)
+  // "plugin": ["opencode-token-monitor@latest"],
+
+  // ── Hooki (opcjonalne) ─────────────────────────────────────────────────────
+  // Przykład: po zakończeniu sesji wypisz podsumowanie kosztów do pliku logu
+  // "experimental": {
+  //   "hook": {
+  //     "session_completed": [
+  //       { "command": ["bash", "-c", "echo \"session ended at $(date)\" >> /workspace/.opencode-sessions.log"] }
+  //     ]
+  //   }
+  // }
+}

@@ -1,0 +1,88 @@
+# ── zależności ────────────────────────────────────────────────────────────────
+node_modules/
+.pnp/
+.yarn/cache/
+vendor/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pip/
+
+# ── buildy i artefakty ────────────────────────────────────────────────────────
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+target/
+*.class
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# ── logi i dane tymczasowe ────────────────────────────────────────────────────
+*.log
+logs/
+tmp/
+temp/
+.cache/
+.parcel-cache/
+coverage/
+.nyc_output/
+
+# ── duże pliki binarne i media ────────────────────────────────────────────────
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.svg
+*.ico
+*.webp
+*.mp4
+*.mp3
+*.wav
+*.zip
+*.tar.gz
+*.tgz
+*.pdf
+
+# ── bazy danych i dane ────────────────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.parquet
+*.pkl
+*.h5
+
+# ── IDE i system ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── lockfiles (agent nie musi ich czytać, tylko pisać) ───────────────────────
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+poetry.lock
+Pipfile.lock
+Cargo.lock
+composer.lock
+
+# ── generowane typy i definicje ───────────────────────────────────────────────
+*.d.ts.map
+*.js.map
+
+# ── sekretki ─────────────────────────────────────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+*.cert
