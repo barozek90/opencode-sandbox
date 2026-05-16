@@ -3,6 +3,18 @@
 Izolowany obraz Docker z [opencode](https://github.com/sst/opencode).  
 Agent widzi **tylko** zamontowany katalog i zmienne, które mu przekażesz.
 
+## Gotowy obraz
+
+Obraz jest dostępny na [Docker Hub](https://hub.docker.com/r/barozek/opencode-sandbox):
+
+```bash
+docker pull barozek/opencode-sandbox:latest
+docker run -it --rm \
+  --env-file .env \
+  -v /ścieżka/do/projektu:/workspace \
+  barozek/opencode-sandbox:latest
+```
+
 ---
 
 ## Budowanie obrazu
